@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FeatureFlow.Core/FeatureFlow.Core.csproj" />
+  <Project Path="FeatureFlow.Infrastructure/FeatureFlow.Infrastructure.csproj" />
+  <Project Path="FeatureFlow.Tests/FeatureFlow.Tests.csproj" />
+  <Project Path="FeatureFlow.Web/FeatureFlow.Web.csproj" />
+</Solution>

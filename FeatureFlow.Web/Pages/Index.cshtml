@@ -1,0 +1,102 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Feature Requests";
+    string NextDir(string col) => Model.Sort == col && Model.Dir != "desc" ? "desc" : "asc";
+    string SortIcon(string col) => Model.Sort == col ? (Model.Dir == "desc" ? " ▼" : " ▲") : "";
+}
+
+<h2 class="mb-4">Feature Requests</h2>
+
+@if (!Model.Requests.Any())
+{
+    <div class="alert alert-info">No feature requests yet. <a asp-page="/Create">Create one!</a></div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>
+                        <a asp-page="/Index" asp-route-sort="priority" asp-route-dir="@NextDir("priority")"
+                           class="text-white text-decoration-none">
+                            Priority@SortIcon("priority")
+                        </a>
+                    </th>
+                    <th>
+                        <a asp-page="/Index" asp-route-sort="status" asp-route-dir="@NextDir("status")"
+                           class="text-white text-decoration-none">
+                            Status@SortIcon("status")
+                        </a>
+                    </th>
+                    <th>
+                        <a asp-page="/Index" asp-route-sort="date" asp-route-dir="@NextDir("date")"
+                           class="text-white text-decoration-none">
+                            Created@SortIcon("date")
+                        </a>
+                    </th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Requests)
+                {
+                    <tr>
+                        <td>@r.Title</td>
+                        <td>
+                            @{
+                                var priorityClass = r.Priority switch
+                                {
+                                    Priority.High => "danger",
+                                    Priority.Medium => "primary",
+                                    _ => "info"
+                                };
+                            }
+                            <span class="badge bg-@priorityClass">@r.Priority</span>
+                        </td>
+                        <td>
+                            @{
+                                var statusClass = r.Status switch
+                                {
+                                    Status.Done => "success",
+                                    Status.InProgress => "warning text-dark",
+                                    _ => "secondary"
+                                };
+                            }
+                            <span class="badge bg-@statusClass">@r.Status</span>
+                        </td>
+                        <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <div class="d-flex gap-1 flex-wrap">
+                                @if (r.Status != Status.InProgress)
+                                {
+                                    <form method="post" asp-page-handler="UpdateStatus">
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <input type="hidden" name="status" value="@((int)Status.InProgress)" />
+                                        <input type="hidden" name="Sort" value="@Model.Sort" />
+                                        <input type="hidden" name="Dir" value="@Model.Dir" />
+                                        <button type="submit" class="btn btn-warning btn-sm">In Progress</button>
+                                    </form>
+                                }
+                                @if (r.Status != Status.Done)
+                                {
+                                    <form method="post" asp-page-handler="UpdateStatus">
+                                        <input type="hidden" name="id" value="@r.Id" />
+                                        <input type="hidden" name="status" value="@((int)Status.Done)" />
+                                        <input type="hidden" name="Sort" value="@Model.Sort" />
+                                        <input type="hidden" name="Dir" value="@Model.Dir" />
+                                        <button type="submit" class="btn btn-success btn-sm">Done</button>
+                                    </form>
+                                }
+                                <a asp-page="/Edit" asp-route-id="@r.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                <a asp-page="/Delete" asp-route-id="@r.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

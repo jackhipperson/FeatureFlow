@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model DeleteModel
+@{
+    ViewData["Title"] = "Delete Feature Request";
+}
+
+<h2 class="mb-4">Delete Feature Request</h2>
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Request.Title</strong>? This cannot be undone.
+</div>
+<div class="card mb-4" style="max-width: 500px;">
+    <div class="card-body">
+        <p><strong>Title:</strong> @Model.Request.Title</p>
+        <p><strong>Priority:</strong> @Model.Request.Priority</p>
+        <p><strong>Status:</strong> @Model.Request.Status</p>
+        <p><strong>Description:</strong> @Model.Request.Description</p>
+    </div>
+</div>
+<form method="post">
+    <input type="hidden" name="id" value="@Model.Request.Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-page="/Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

@@ -1,0 +1,37 @@
+@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Edit Feature Request";
+}
+
+<h2 class="mb-4">Edit Feature Request</h2>
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <input type="hidden" asp-for="Request.Id" />
+            <input type="hidden" asp-for="Request.CreatedAt" />
+            <div class="mb-3">
+                <label asp-for="Request.Title" class="form-label"></label>
+                <input asp-for="Request.Title" class="form-control" />
+                <span asp-validation-for="Request.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Request.Description" class="form-label"></label>
+                <textarea asp-for="Request.Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Request.Description" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Request.Priority" class="form-label"></label>
+                <select asp-for="Request.Priority" asp-items="Html.GetEnumSelectList<FeatureFlow.Core.Enums.Priority>()" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Request.Status" class="form-label"></label>
+                <select asp-for="Request.Status" asp-items="Html.GetEnumSelectList<FeatureFlow.Core.Enums.Status>()" class="form-select"></select>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-page="/Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
