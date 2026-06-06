@@ -22,19 +22,19 @@ else
                     <th>
                         <a asp-page="/Index" asp-route-sort="priority" asp-route-dir="@NextDir("priority")"
                            class="text-white text-decoration-none">
-                            Priority@SortIcon("priority")
+                            Priority@(SortIcon("priority"))
                         </a>
                     </th>
                     <th>
                         <a asp-page="/Index" asp-route-sort="status" asp-route-dir="@NextDir("status")"
                            class="text-white text-decoration-none">
-                            Status@SortIcon("status")
+                            Status@(SortIcon("status"))
                         </a>
                     </th>
                     <th>
                         <a asp-page="/Index" asp-route-sort="date" asp-route-dir="@NextDir("date")"
                            class="text-white text-decoration-none">
-                            Created@SortIcon("date")
+                            Created@(SortIcon("date"))
                         </a>
                     </th>
                     <th>Actions</th>
@@ -65,7 +65,7 @@ else
                                     _ => "secondary"
                                 };
                             }
-                            <span class="badge bg-@statusClass">@r.Status</span>
+                            <span class="badge bg-@statusClass">@Html.DisplayFor(_ => r.Status)</span>
                         </td>
                         <td>@r.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
                         <td>
